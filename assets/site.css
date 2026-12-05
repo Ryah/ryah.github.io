@@ -80,6 +80,50 @@
   .support-panel { gap: 16px; padding: 22px 18px; }
   .support-link { grid-column: 1 / -1; justify-self: stretch; }
 }
+/* The state editor is a utility: a compact inset with its own FAQ spacing. */
+.states-tool { padding-bottom: clamp(56px, 7vw, 96px); }
+.states-tool-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: center;
+  padding: clamp(24px, 4vw, 40px);
+  border-block: 1px solid var(--line);
+  background: linear-gradient(110deg, var(--surface), var(--bg));
+}
+.states-tool-copy { min-width: 0; }
+.states-tool-copy .eyebrow { color: var(--link); font-size: .7rem; }
+.states-tool-copy h2 {
+  margin: 12px 0 16px;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+.states-tool-copy > p:last-child { max-width: 57ch; margin: 0; color: var(--muted); font-size: .95rem; }
+.states-tool-action { display: grid; gap: 12px; justify-items: start; }
+.states-tool-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.states-tool-link:hover { background: var(--accent); color: var(--bg); }
+.states-tool-link:active { transform: translateY(1px); }
+.states-tool-link:focus-visible { outline: 3px solid var(--link); outline-offset: 5px; }
+.states-tool-action p { max-width: 30ch; margin: 0; color: var(--muted); font-size: .75rem; }
+@media (max-width: 760px) {
+  .states-tool-panel { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .states-tool-action { justify-items: stretch; }
+  .states-tool-action p { max-width: none; }
+}
 /* Vexa community invitation; follows the shared light/dark theme. */
 .vexa-community { padding-bottom: 90px; }
 .vexa-community-card {
