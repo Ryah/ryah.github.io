@@ -27,6 +27,59 @@
   .download-button { border-radius: 12px; padding-inline: 3px; }
   .downloads-section { padding-block: 30px 55px; }
 }
+/* A quiet, in-flow Ko-fi invitation. No third-party widget scripts. */
+.support-section { padding-bottom: 72px; }
+.support-panel {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 32px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--magenta);
+  border-radius: 28px;
+  background: var(--surface);
+}
+.support-portrait {
+  width: 76px;
+  height: 92px;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 48px 48px 16px 16px;
+}
+.support-copy { min-width: 0; }
+.support-copy .eyebrow { color: var(--link); font-size: .65rem; }
+.support-copy h2 { margin: 6px 0 8px; font-size: clamp(1.35rem, 2.5vw, 1.8rem); line-height: 1.2; letter-spacing: -.04em; }
+.support-copy > p:last-child { margin: 0; max-width: 54ch; color: var(--muted); font-size: .9rem; }
+.support-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: .9rem;
+  white-space: nowrap;
+}
+.support-link:hover { color: var(--bg); filter: brightness(1.08); }
+.support-link:active { transform: translateY(1px); }
+.support-link:focus-visible { outline: 3px solid var(--link); outline-offset: 5px; }
+.support-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 900px) {
+  .support-panel { grid-template-columns: 64px minmax(0, 1fr); gap: 20px; padding: 24px; }
+  .support-portrait { width: 64px; height: 84px; }
+  .support-link { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 480px) {
+  .support-section { padding-bottom: 48px; }
+  .support-panel { gap: 16px; padding: 22px 18px; }
+  .support-link { grid-column: 1 / -1; justify-self: stretch; }
+}
 /* Vexa community invitation; follows the shared light/dark theme. */
 .vexa-community { padding-bottom: 90px; }
 .vexa-community-card {
